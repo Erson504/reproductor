@@ -3,11 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visor JG Plus</title>
+    <title>Visor JG Plus - Morado Pro</title>
     <script src="https://cdn.jsdelivr.net/npm/clappr@latest/dist/clappr.min.js"></script>
     <style>
-        html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
-        #player { width: 100vw; height: 100vh; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+        #player {
+            width: 100vw;
+            height: 100vh;
+        }
+        /* Personalización de colores de Clappr */
+        .clappr-slider .clappr-slider-scrubber {
+            background-color: #6a1b9a !important; /* Morado principal */
+        }
+        .clappr-slider .clappr-slider-bar {
+            background-color: #9c4dcc !important; /* Morado más claro para la barra de progreso */
+        }
+        .clappr-controls .clappr-controls-playpause,
+        .clappr-controls .clappr-controls-volume {
+            color: #ffffff !important; /* Color de los iconos (blanco para contraste) */
+        }
+        /* Color del botón de Play central grande */
+        .clappr-poster .clappr-poster-play-button {
+            background-color: rgba(106, 27, 154, 0.8) !important; /* Morado semi-transparente */
+            border-color: #6a1b9a !important;
+        }
     </style>
 </head>
 <body>
@@ -24,10 +49,17 @@
                 width: '100%',
                 height: '100%',
                 autoPlay: true,
-                playback: { hlsjsConfig: { enableWorker: true } }
+                playback: { hlsjsConfig: { enableWorker: true } },
+                // Configuraciones adicionales para un look más pro
+                mediacontrol: {seekbar: "#6a1b9a", buttons: "#ffffff"},
+                poster: {
+                    playButton: {
+                        color: "#6a1b9a"
+                    }
+                }
             });
         } else {
-            document.body.innerHTML = '<div style="color:white;text-align:center;padding-top:20%">Pega la URL después de ?url=</div>';
+            document.body.innerHTML = '<div style="color:white;text-align:center;padding-top:20%;font-family:sans-serif;">Pega la URL después de ?url=</div>';
         }
     </script>
 </body>
